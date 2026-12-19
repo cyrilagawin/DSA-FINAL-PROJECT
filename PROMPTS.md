@@ -115,16 +115,15 @@ Created AGENTS.md in the project root with the project context, the hard rules (
   * Verified that `src/` and `tests/EngineTestRunner.java` remained untouched, documented all results in `BENCHMARK.md`, and noted to clean up any leftover empty `tests/BenchMarker.java` stub file.
 
 
-## Phase 4: Live "Break & Fix" Oral Defense Notes
+### Entry 3.3 — Benchmark Summary Result (Written in Gemini, not OpenCode)
 
-(Pending)
+**Prompt / Action**: Synthesized the Phase 3 benchmark console output from `tests/BenchmarkRunner.java` into `BENCHMARK.md`.
 
---- 
+**Summary of Execution**:
+- **Routing (`AdjacencyListGraph` + `IndexedMinHeap` vs. linear-scan Dijkstra):** At $N = 1,000 \to 25,000$ ($E = 4V$), Design A scaled from `0.205 ms/query` to `10.563 ms/query`, while the $O(V^2 + E)$ baseline jumped from `0.546 ms/query` to `639.408 ms/query` (**2.662x → 60.533x speedup**).
+- **Incident Prioritization (`IndexedMaxHeap` vs. unsorted-array max-PQ):** Total churn time ($N$ inserts, $N/5$ updates, extract-all) scaled from `0.405 ms` to `4.252 ms` for Design A vs. `1.110 ms` to `492.279 ms` for the baseline (**2.738x → 115.776x speedup**).
+- **Entity State Tracking (`ChainingHashTable` vs. linear-scan array table):** Total workload ($N$ puts, $N$ lookups 80/20, $N/10$ updates, $N/10$ removes) scaled from `0.471 ms` to `3.399 ms` for Design A vs. `4.251 ms` to `2,576.866 ms` for the baseline (**9.019x → 758.214x speedup**).
+- **Artifacts Updated/Created:** `BENCHMARK.md` (full tables, methodology, and Big-O trend analysis), `PROMPTS.md` (Phase 3 log entries), and `run_tests.bat` (batch runner supporting `run_tests.bat`, `run_tests.bat unit`, and `run_tests.bat bench`).
+- **Conclusion:** Empirical timings align with theoretical bounds ($O((V+E)\log V)$, $O(N\log N)$, and $O(1)$ expected vs. $O(V^2)$ / $O(N^2)$ baselines), trading modest extra memory for indexed position maps, bucket arrays, and node wrappers.
 
-## Template for pending entries:
-### Entry N — [Tas Name](Plan/Build Mode)
 
-**Agent Role:** [insert role here]
-**Prompt Sent to OpenCode:**
-**Summary of OpenCode Result:**
-**Student Critique & Corrections:**
